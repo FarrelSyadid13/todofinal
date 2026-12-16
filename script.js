@@ -5,8 +5,8 @@ const taskList = document.getElementById('taskList');
 const taskCounter = document.getElementById('taskCount');
 
 // Ganti dengan URL dan Anon Key dari Project Settings > API di Supabase
-const SUPABASE_URL = 'https://PROJECT_ID_ANDA.supabase.co/rest/v1/todos';
-const SUPABASE_KEY = 'MASUKKAN_ANON_PUBLIC_KEY_ANDA';
+const SUPABASE_URL = 'https://ivxmtpenfdsodmvyokiq.supabase.co/rest/v1/todos';
+const SUPABASE_KEY = 'sb_publishable_esaQuG6NOAGvnVkt2-XPmQ_GRL0YuCG';
 
 function updateCounter() {
   const totalTasks = taskList.children.length;
