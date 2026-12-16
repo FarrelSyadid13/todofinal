@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>To do list</title>
+</head>
+<body>
+<div class="container">
+    <h1>To Do List</h1>
+    <p class="description">Enter a task and click "Add" to add it to the list. Click on a checkbox to mark it as completed.</p>
+    <div class="input-container">
+        <input type="text" id="taskInput" placeholder="Enter a task">
+        <button id="addTaskButton">Add</button>
+        </div>
+
+        <p id="errorMessage" class="error-message">Task cannot be empty!</p>
+        <ul id="taskList"></ul>
+        <p id="taskCount" class="count">Total tasks: 0</p>
+</div>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
