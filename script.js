@@ -4,7 +4,7 @@ const errorMsg = document.getElementById('errorMessage');
 const taskList = document.getElementById('taskList');
 const taskCounter = document.getElementById('taskCount');
 
-// Ganti dengan URL dan Anon Key dari Project Settings > API di Supabase
+
 const SUPABASE_URL = 'https://ivxmtpenfdsodmvyokiq.supabase.co/rest/v1/todos';
 const SUPABASE_KEY = 'sb_publishable_esaQuG6NOAGvnVkt2-XPmQ_GRL0YuCG';
 
@@ -29,7 +29,7 @@ async function apiRequest(url, options = {}) {
     throw new Error(`Permintaan API gagal (${response.status})`);
   }
 
-  // Method DELETE/PATCH Supabase bisa mengembalikan body kosong (204 No Content)
+
   const text = await response.text();
   return text ? JSON.parse(text) : null;
 }
@@ -50,7 +50,7 @@ function createTaskElement(task) {
   span.className = 'task-text';
   span.textContent = task.text;
 
-  // UPDATE status (Supabase menggunakan PATCH dan filter ?id=eq.ID)
+  
   checkbox.addEventListener('change', async function () {
     li.classList.toggle('completed', checkbox.checked);
     updateCounter();
@@ -95,7 +95,7 @@ function createTaskElement(task) {
   taskList.appendChild(li);
 }
 
-// POST tambah data baru
+
 async function addTask() {
   const taskText = taskInput.value.trim();
   if (taskText === '') {
@@ -108,7 +108,7 @@ async function addTask() {
   try {
     const result = await apiRequest(SUPABASE_URL, {
       method: 'POST',
-      headers: { 'Prefer': 'return=representation' }, // Agar Supabase mengembalikan data baru
+      headers: { 'Prefer': 'return=representation' }, 
       body: JSON.stringify({ text: taskText, completed: false })
     });
 
@@ -121,7 +121,7 @@ async function addTask() {
   }
 }
 
-// GET ambil semua data terurut berdasarkan ID
+
 async function loadTasks() {
   try {
     const data = await apiRequest(`${SUPABASE_URL}?select=*&order=id.asc`);
