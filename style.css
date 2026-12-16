@@ -8,6 +8,7 @@
 }
 body{
     display: flex;
+    background-color: #8a8a8a;
     justify-content: center;
     align-items: center;
     min-height: 50vh;
